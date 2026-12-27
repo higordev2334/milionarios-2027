@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milionários 2027</title>
+<meta name="claude:search" content="Página de um bolão da Mega-Sena com os jogos de cada participante em bilhetes. A pessoa toca nas dezenas sorteadas num volante e vê os acertos de cada jogo. Visual verde e amarelo com um globo de sorteio cheio de bolinhas. Também: conferidor de loteria, lottery pool checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--verde:#00914f;--fundo:#04442b;--sol:#ffd02e;--coral:#ff5a45;--tinta:#06281a;--papel:#fffef8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:600 16px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,66px)}
+h2{font-size:clamp(25px,3.4vw,38px)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+.hero{color:#fff;background:radial-gradient(circle at 74% 48%,#ffffff38,transparent 46%),repeating-conic-gradient(from 4deg at 74% 48%,#00914f 0 10deg,#00834a 10deg 20deg);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero svg{display:block;width:100%;max-height:560px}
+.hero svg g.bola{transition:opacity .25s}
+#resumo{font-size:clamp(17px,1.7vw,21px);margin:14px 0 26px}
+.calha{display:flex;gap:clamp(5px,.8vw,10px);width:fit-content;max-width:100%;padding:clamp(8px,1vw,12px);border-radius:99px;background:#034d2f;box-shadow:inset 0 5px 0 #02351f}
+.calha span{width:clamp(38px,4.6vw,60px);aspect-ratio:1;border-radius:50%;background:#02351f;display:grid;place-items:center;font-weight:900;font-size:clamp(17px,2vw,25px)}
+.calha .cheia{color:var(--tinta);background:radial-gradient(circle at 50% 50%,#fff 0 47%,transparent 49%),radial-gradient(circle at 35% 25%,#ffe88b,#ffc400 60%,#d99a00)}
+#res{margin-top:16px;font-size:18px;max-width:34em;min-height:3em}
+#res b{display:block;font:400 clamp(22px,2.5vw,30px)/1.2 Chango,"Arial Black",sans-serif;color:var(--sol)}
+
+.sol{background:var(--sol)}
+.sol .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(22px,4vw,60px);align-items:center}
+.sol h2+p{margin:12px 0 20px;max-width:32em}
+form label{display:block;font-weight:800;margin-bottom:6px}
+.campo{display:flex;flex-wrap:wrap;gap:8px}
+input{flex:1 1 190px;height:48px;padding:0 16px;border:2px solid var(--tinta);border-radius:12px;background:#fff}
+.bt{height:48px;padding:0 20px;border:2px solid var(--tinta);border-radius:12px;background:var(--tinta);color:#fff;font-weight:800}
+.bt.sec{background:transparent;color:var(--tinta)}
+.fatos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:24px}
+.fatos strong{font:400 34px/1 Chango,"Arial Black",sans-serif}
+#volante{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;background:var(--papel);padding:clamp(12px,1.6vw,22px);border-radius:14px;box-shadow:0 10px 0 #d9a400}
+#volante button{border:0;border-radius:9px;padding:0;height:clamp(50px,5.4vw,66px);line-height:1.1;font-weight:900;font-size:19px;background:color-mix(in srgb,#8edcae var(--q),#eef4ea)}
+#volante small{display:block;font-size:13px;font-weight:600}
+#volante [aria-pressed=true]{background:var(--coral);color:#260400;box-shadow:inset 0 0 0 3px #260400}
+
+.jogos h2{color:#fff}
+#nomes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+#nomes button{height:44px;padding:0 17px;border-radius:99px;border:2px solid #5fae88;background:transparent;color:#fff;font-weight:800}
+#nomes [aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 22px;align-items:start}
+.bilhete{background:var(--papel);border-radius:14px 14px 0 0;padding-bottom:22px;-webkit-mask:radial-gradient(circle at 9px 100%,transparent 6px,#000 6.5px) 0 0/18px 100%;mask:radial-gradient(circle at 9px 100%,transparent 6px,#000 6.5px) 0 0/18px 100%}
+.bilhete header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 14px;background:var(--verde);color:#fff}
+.bilhete.top header{background:var(--sol);color:var(--tinta)}
+h3{font-size:24px;overflow-wrap:anywhere}
+.bilhete header span{font-weight:800;text-align:right;line-height:1.2}
+ol{list-style:none;margin:0;padding:8px 14px 0}
+li{display:grid;grid-template-columns:20px minmax(0,1fr) 62px;gap:7px;align-items:center;padding:5px 0;border-bottom:2px dotted #cfdccf}
+li:last-child{border:0}
+li>small{font-size:13px;color:#4c6557;text-align:right}
+.ns{display:grid;grid-template-columns:repeat(6,minmax(0,34px));gap:4px}
+.ns i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#dff1e4;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.ns .ok{background:var(--coral);color:#260400;font-weight:900}
+li>b{white-space:nowrap;font-size:13px;line-height:1.1;text-align:center}
+li.premio{background:#fff0b3;border-radius:8px}
+@media(max-width:640px){
+.hero .in,.sol .in{grid-template-columns:minmax(0,1fr)}
+.hero{background:radial-gradient(circle at 50% 74%,#ffffff38,transparent 50%),repeating-conic-gradient(from 4deg at 50% 74%,#00914f 0 10deg,#00834a 10deg 20deg)}
+.hero svg{max-height:330px}
+#res{min-height:0}
+#volante{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="in">
+<div>
+<h1>Milionários 2027</h1>
+<p id="resumo"></p>
+<div class="calha" id="calha" aria-hidden="true"></div>
+<p id="res" role="status"></p>
+</div>
+<svg id="globo" viewBox="0 0 520 560" role="img" aria-label="Globo de sorteio com as 60 bolinhas"></svg>
+</div></section>
+
+<section class="band sol"><div class="in">
+<div>
+<h2>Marque o que saiu no sorteio</h2>
+<p>Toque nas 6 dezenas do volante ou digite aqui. Os acertos aparecem nos bilhetes na hora.</p>
+<form id="conf"><label for="sorteio">Dezenas sorteadas</label>
+<div class="campo"><input id="sorteio" autocomplete="off" placeholder="Separe com espaço"><button class="bt">Conferir</button><button type="button" class="bt sec" id="limpar">Limpar</button></div></form>
+<div class="fatos" id="fatos"></div>
+</div>
+<div id="volante" role="group" aria-label="Volante com as 60 dezenas"></div>
+</div></section>
+
+<section class="band jogos"><div class="in">
+<h2>Os jogos da rapaziada</h2>
+<div id="nomes" role="group" aria-label="Escolher participante"></div>
+<div id="cards"></div>
+</div></section>
+
+<!-- JOGOS: nome com dois pontos, depois um jogo por linha -->
+<script type="text/plain" id="jogos">
+Higor:
+01 08 11 19 40 56
+02 16 18 41 49 58
+03 21 30 38 42 59
+04 05 26 37 44 55
+06 17 25 48 51 57
+07 14 22 34 35 60
+09 15 23 43 52 54
+10 24 27 32 45 53
+12 20 29 33 39 47
+13 28 31 36 46 50
+
+Gustavo:
+04 16 25 36 45 59
+07 22 25 29 51 56
+02 19 26 34 47 60
+08 15 23 37 44 52
+05 18 29 33 42 54
+09 16 27 35 46 58
+01 14 25 38 49 57
+09 10 26 35 44 59
+07 18 28 29 47 54
+09 17 25 36 37 60
+
+Afonso:
+03 05 13 18 23 51
+02 09 15 22 31 55
+07 09 17 28 37 49
+01 03 18 29 38 58
+09 13 23 44 49 59
+05 10 20 33 36 58
+03 10 17 32 34 56
+05 20 33 41 56 58
+05 10 27 33 37 53
+10 17 26 33 44 60
+
+Joao:
+04 12 21 35 43 57
+06 11 24 39 48 53
+08 16 30 41 50 60
+02 14 27 40 46 55
+01 19 32 42 47 54
+07 15 26 38 45 52
+03 12 24 36 48 59
+06 20 31 40 51 57
+11 18 30 43 50 56
+04 16 28 39 46 58
+
+Leonildo:
+04 13 22 35 46 58
+07 16 28 33 49 55
+02 18 25 37 44 59
+09 14 27 32 48 53
+05 19 23 36 42 57
+11 17 29 34 45 60
+03 15 26 38 47 52
+08 20 24 39 43 56
+06 12 30 41 50 54
+01 10 21 31 40 51
+
+Igor:
+19 01 20 07 27 60
+45 50 12 59 42 24
+02 55 04 23 40 48
+41 51 31 21 15 32
+57 17 18 14 26 13
+02 36 16 56 57 47
+09 13 19 29 45 41
+01 15 18 21 23 50
+11 44 57 43 06 21
+03 08 15 27 43 46
+
+Gabriel:
+11 12 19 22 27 46
+04 05 40 50 51 59
+08 13 21 34 45 60
+01 02 03 07 09 36
+10 24 42 43 52 55
+14 16 31 39 41 56
+18 25 33 47 57 58
+06 15 20 23 28 44
+17 26 29 30 35 37
+32 38 48 49 53 54
+
+Pedro:
+11 15 18 39 54 55
+01 08 10 22 37 60
+06 13 43 47 50 52
+02 03 14 28 36 40
+18 19 25 31 36 43
+20 23 40 43 57 58
+03 17 29 46 54 60
+10 13 19 24 50 56
+35 37 43 45 55 57
+02 05 08 12 14 20
+
+Givaldo:
+37-32-8-52-4-3
+01-18-17-23-06-29
+06-13-60-29-51-19
+39-46-21-10-23-60
+20-37-39-19-04-17
+13-25-42-39-18-04
+19-33-02-21-40-10
+45-12-60-29-17-05
+51-39-11-01-28-02
+09-17-36-45-24-13
+
+Ivete:
+10 - 15 - 19 - 28 - 33 - 40
+11 - 16 - 20 - 29 - 34 - 41
+09 - 14 - 18 - 26 - 31 - 40
+12 - 24 - 27 - 31 - 38 - 40
+01 - 02 - 03 - 08 - 09 - 13
+03 - 04 - 05 - 09 - 10 - 14
+02 - 03 - 17 - 18 - 21 - 32
+06 - 08 - 19 - 24 - 35 - 42
+06 - 15 - 18 - 23 - 27 - 38
+07 - 09 - 11 - 16 - 22 - 30
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id), dd=n=>String(n).padStart(2,'0');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const numeros=s=>(s.match(/\d+/g)||[]).map(Number);
+const valido=(n,a,b)=>n.length>=a&&n.length<=b&&new Set(n).size===n.length&&n.every(x=>x>=1&&x<=60);
+const todas=Array.from({length:60},(_,i)=>i+1);
+const pessoas=[],erros=[];
+for(let l of $('jogos').textContent.split('\n')){
+  l=l.trim();if(!l)continue;
+  const i=l.indexOf(':');
+  if(i>0){pessoas.push({nome:l.slice(0,i).trim(),jogos:[]});l=l.slice(i+1).trim();if(!l)continue}
+  const n=numeros(l),p=pessoas.at(-1);
+  if(p&&valido(n,6,20))p.jogos.push(n.sort((a,b)=>a-b));else erros.push((p?p.nome+': ':'')+l);
+}
+$('resumo').textContent="Bolão da Mega-Sena"+(erros.length?'. Corrigir: '+erros.join(' | '):'');
+
+const cont=Array(61).fill(0);
+pessoas.forEach(p=>p.jogos.flat().forEach(n=>cont[n]++));
+const max=Math.max(...cont),min=Math.min(...cont.slice(1));
+const com=v=>todas.filter(n=>cont[n]===v).map(dd).join(', ');
+$('fatos').innerHTML=`<strong>${com(max)}</strong><span>mais marcada, em ${max} jogos</span><strong>${com(min)}</strong><span>menos marcada, em ${min} jogos</span>`;
+
+/* globo */
+{
+  const cores=[['#ffe680','#ffc400','#c98a00'],['#ff9c8c','#ff5a45','#b92a18'],['#ffffff','#e6eee8','#a5b8ab'],['#8fd8ff','#2aa5ea','#0c6ba6']];
+  const pos=[];
+  for(let r=0;pos.length<60&&r<14;r++){
+    const y=440-r*35,m=Math.sqrt(Math.max(0,190**2-(y-250)**2));
+    const xs=[];for(let x=260+(r%2?20.5:0)-41*6;x<520;x+=41)if(Math.abs(x-260)<=m)xs.push(x);
+    xs.forEach(x=>pos.push([x+Math.sin(x*r)*2,y+Math.cos(x+r)*3]));
+  }
+  const ordem=todas.map(n=>(n*37)%61);
+  $('globo').innerHTML='<defs>'+cores.map((c,i)=>`<radialGradient id="c${i}" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')+
+  `<radialGradient id="vidro" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#d9fff0" stop-opacity=".16"/><stop offset="1" stop-color="#022b1a" stop-opacity=".5"/></radialGradient>
+  <linearGradient id="ouro"><stop offset="0" stop-color="#ffe277"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#c98500"/></linearGradient></defs>
+  <ellipse cx="270" cy="543" rx="190" ry="15" fill="#02351f" opacity=".45"/>
+  <path d="M150 420Q160 500 112 530H408Q360 500 370 420Z" fill="url(#ouro)"/><path d="M318 440Q318 505 350 530H408Q360 500 370 420Z" fill="#a96c00" opacity=".45"/>
+  <rect x="96" y="522" width="328" height="20" rx="10" fill="url(#ouro)"/>
+  <circle cx="260" cy="250" r="222" fill="#026b3c"/>`+
+  pos.slice(0,60).map(([x,y],i)=>{const n=ordem[i];return `<g class="bola" data-n="${n}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(n*47)%50-25})"><circle r="20" fill="url(#c${n%4})"/><circle r="11.5" fill="#fff"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#06281a">${dd(n)}</text></g>`}).join('')+
+  `<circle cx="260" cy="250" r="222" fill="url(#vidro)" stroke="#e9fff4" stroke-width="5"/>
+  <path d="M92 190Q120 92 214 62Q142 112 122 196Q104 214 92 190Z" fill="#fff" opacity=".6"/><rect x="222" y="10" width="76" height="26" rx="9" fill="url(#ouro)"/>`;
+}
+
+let saiu=[],quem=-1;
+try{const s=JSON.parse(localStorage.getItem('mil2027')||'[]');if(valido(s,1,6))saiu=s}catch{}
+
+$('volante').innerHTML=todas.map(n=>`<button type="button" data-n="${n}" style="--q:${Math.round((cont[n]-min)/(max-min||1)*100)}%" aria-label="Dezena ${dd(n)}, em ${cont[n]} jogos">${dd(n)}<small>${cont[n]}x</small></button>`).join('');
+$('nomes').innerHTML=['Todos',...pessoas.map(p=>p.nome)].map((n,i)=>`<button type="button" data-i="${i-1}">${esc(n)}</button>`).join('');
+
+const acertos=j=>j.filter(n=>saiu.includes(n)).length;
+const pl=(n,s)=>n+' '+s+(n===1?'':'s');
+function desenhar(){
+  const fim=saiu.length===6;
+  $('calha').innerHTML=Array.from({length:6},(_,i)=>saiu[i]?`<span class="cheia">${dd(saiu[i])}</span>`:'<span></span>').join('');
+  document.querySelectorAll('.bola').forEach(b=>b.style.opacity=saiu.includes(+b.dataset.n)?0:1);
+  document.querySelectorAll('#volante button').forEach(b=>b.setAttribute('aria-pressed',saiu.includes(+b.dataset.n)));
+  document.querySelectorAll('#nomes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===quem));
+  const lista=pessoas.map((p,i)=>({...p,i,melhor:Math.max(0,...p.jogos.map(acertos))}));
+  const topo=Math.max(...lista.map(p=>p.melhor));
+  if(fim){
+    const t=pessoas.flatMap(p=>p.jogos.map(acertos)),q=a=>t.filter(x=>x===a).length;
+    const tit=topo>3?'Deu '+['quadra','quina','sena'][topo-4]+'!':'Não deu prêmio dessa vez';
+    $('res').innerHTML=`<b>${tit}</b>${pl(q(6),'sena')}, ${pl(q(5),'quina')} e ${pl(q(4),'quadra')}. Melhor jogo: ${pl(topo,'acerto')}, de ${esc(lista.filter(p=>p.melhor===topo).map(p=>p.nome).join(', '))}.`;
+  }else $('res').textContent=saiu.length?`${saiu.length} de 6 dezenas marcadas.`:'As dezenas sorteadas aparecem aqui.';
+  if(fim)lista.sort((a,b)=>b.melhor-a.melhor||a.i-b.i);
+  $('cards').innerHTML=lista.filter(p=>quem<0||p.i===quem).map(p=>`<article class="bilhete${fim&&topo&&p.melhor===topo?' top':''}"><header><h3>${esc(p.nome)}</h3><span>${saiu.length?'Melhor: '+pl(p.melhor,'acerto'):pl(p.jogos.length,'jogo')}</span></header><ol>${p.jogos.map((j,i)=>{
+    const a=acertos(j);
+    return `<li${a>3?' class="premio"':''}><small>${i+1}</small><div class="ns">${j.map(n=>`<i${saiu.includes(n)?' class="ok"':''}>${dd(n)}</i>`).join('')}</div><b>${a>3?['Quadra','Quina','Sena'][a-4]:a?pl(a,'acerto'):''}</b></li>`}).join('')}</ol></article>`).join('');
+}
+function mudar(n){saiu=n;$('sorteio').value=n.map(dd).join(' ');try{localStorage.setItem('mil2027',JSON.stringify(n))}catch{}desenhar()}
+$('volante').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;
+  if(saiu.includes(n))mudar(saiu.filter(x=>x!==n));
+  else if(saiu.length<6)mudar([...saiu,n]);
+  else $('res').textContent='Já tem 6 dezenas marcadas. Desmarque uma para trocar.'};
+$('nomes').onclick=e=>{const b=e.target.closest('button');if(b){quem=+b.dataset.i;desenhar()}};
+$('conf').onsubmit=e=>{e.preventDefault();const n=numeros($('sorteio').value);
+  if(valido(n,6,6)){mudar(n);$('res').scrollIntoView({block:'center'})}
+  else{$('sorteio').setCustomValidity('Digite 6 dezenas diferentes, de 01 a 60.');$('sorteio').reportValidity()}};
+$('sorteio').oninput=()=>$('sorteio').setCustomValidity('');
+$('limpar').onclick=()=>mudar([]);
+mudar(saiu);
+}
+</script>
+</body>
+</html>
